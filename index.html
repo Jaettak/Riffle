@@ -1,4 +1,4 @@
-<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><script src="./firebase.js"></script><link rel="manifest" href="./app.webmanifest"><link rel="apple-touch-icon" href="./mark180.svg"><meta name="theme-color" content="#ffffff"><title>Riffle</title>
+<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><script src="./firebase.js"></script><link rel="manifest" href="./app.webmanifest"><link rel="apple-touch-icon" href="./mark180.png"><meta name="theme-color" content="#ffffff"><title>Riffle</title>
 <style>
 *{box-sizing:border-box}body{margin:0;height:100dvh;display:flex;flex-direction:column;background:radial-gradient(ellipse at 40% 32%,#fafbf9,#e4e8ec);font:14px "Malgun Gothic",sans-serif;color:#25374c;overflow:hidden;user-select:none}
 button,input,textarea,select{font:inherit;color:inherit}button{padding:8px 11px;border:none;background:none;border-radius:9px;cursor:pointer;min-height:36px}button:hover{background:#edf1f5}button.on{background:#e3eeff;color:#1d58ad}button:disabled{opacity:.35}
@@ -3008,7 +3008,7 @@ $('stamp').onclick=()=>{
 }
 
 const onWeb=['http:','https:'].includes(location.protocol)&&(!window.RIFFLE_DESKTOP||location.hostname!=='riffle.local')
-const sitePublished=false
+const sitePublished=true
 const cloud={owner:'',enabled:false,active:false,base:{version:'',entries:{}},timer:0,epoch:0,
  state:'off',title:'동기화 꺼짐',copy:'켜면 이 웹 수첩의 메모와 사진을 비공개 저장소로 전송하고 다른 기기의 변경을 받아요.',cache:new Map()}
 const cloudDigest=async text=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text)))].map(n=>n.toString(16).padStart(2,'0')).join('')
@@ -3542,6 +3542,11 @@ if(window.RIFFLE_DESKTOP){
  };
  $('backup').onclick=()=>{try{saveNative({format:2,created:new Date().toISOString(),...snapshotBook(),shelf,reduce:$('reduce').checked,media:exportPhotos()},'Riffle-'+ymd(new Date())+'.json')}catch{msg('사진을 모두 불러온 후 다시 시도해 주세요')}};
  window.addEventListener('keydown',e=>{if(e.ctrlKey&&e.key.toLowerCase()==='s'){e.preventDefault();if(e.shiftKey)$('backup').click();else exportNotebook()}},true);
+ const account=document.createElement('button');account.className='full';
+ const hosted=location.hostname==='jaettak.github.io';
+ account.textContent=hosted?'이 기기 수첩으로 돌아가기':'계정 수첩 열기';
+ account.onclick=async()=>{if(await flush())chrome.webview.postMessage(hosted?'open-device':'open-cloud')};
+ $('cloudFile').append(account);if(hosted)$('connection').append(account);
  const welcome=document.createElement('dialog');welcome.id='desktopWelcome';
  welcome.innerHTML='<h3>Riffle<button data-dismiss>닫기</button></h3><div class="scrollArea"><p>기존 수첩을 가져올까요?</p><p>이전 앱에서 원본 백업을 저장한 뒤 불러오세요. 기존 수첩은 그대로 남습니다.</p><button id="legacyRiffle" class="full">이전 앱 열기</button><button id="importLegacy" class="primary full">백업 파일 불러오기</button><button id="startNative" class="full">새 수첩으로 시작</button></div>';
  document.body.append(welcome);

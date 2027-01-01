@@ -1,5 +1,5 @@
 const cacheName='riffle-shell-0.8.0-v1'
-const paths=['./','./firebase.js','./app.webmanifest','./mark180.svg','./mark192.svg','./mark512.svg']
+const paths=['./','./firebase.js','./app.webmanifest','./mark180.png','./mark192.png','./mark512.png']
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(cacheName)
  for(const path of paths){
