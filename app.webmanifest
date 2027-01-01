@@ -1,0 +1,1 @@
+{"name": "Riffle", "short_name": "Riffle", "id": "./", "start_url": "./", "scope": "./", "display": "standalone", "lang": "ko", "background_color": "#ffffff", "theme_color": "#ffffff", "icons": [{"src": "./mark512.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}]}
